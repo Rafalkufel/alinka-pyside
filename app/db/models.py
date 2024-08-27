@@ -31,8 +31,9 @@ class Decision(Base):
     school_type = Column(String(50), nullable=False)
     school_name = Column(String(1024), nullable=False)
     school_address = Column(String(1024), nullable=False)
-    school_city = Column(String(128), nullable=False)
+    school_town = Column(String(128), nullable=False)
     school_postal_code = Column(String(12), nullable=False)
+    school_post = Column(String(128), nullable=False)
 
     address_child_checkbox = Column(Boolean, nullable=False, default=False)
     address_first_parent_checkbox = Column(Boolean, nullable=False, default=False)
@@ -64,3 +65,16 @@ class Decision(Base):
     meeting_date = Column(Date, nullable=False)
     meeting_time = Column(Time, nullable=False)
     meeting_members = Column(JSON, nullable=False)
+
+
+class School(Base):
+    __tablename__ = "schools"
+
+    id = Column(Integer(), primary_key=True, autoincrement=True)
+    school_parent_organisation = Column(String(512), nullable=True)
+    school_type = Column(String(50), nullable=False)
+    school_name = Column(String(1024), nullable=False)
+    school_address = Column(String(1024), nullable=False)
+    school_town = Column(String(128), nullable=False)
+    school_postal_code = Column(String(12), nullable=False)
+    school_post = Column(String(128), nullable=False)

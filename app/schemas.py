@@ -25,7 +25,7 @@ class DecisionDbSchema(BaseModel):
     school_type: str
     school_name: str
     school_address: str
-    school_city: str
+    school_town: str
     school_postal_code: str
 
     address_child_checkbox: bool = False
@@ -59,20 +59,31 @@ class DecisionDbSchema(BaseModel):
     meeting_time: time
     meeting_members: list
 
+
+
+class SchoolDBSchema(BaseModel):
+    id: int
+    school_parent_organisation: str | None
+    school_type: str
+    school_name: str
+    school_address: str
+    school_town: str
+    school_postal_code: str
+    school_post: str
+
     class Config:
         orm_mode = True
 
-
 class AddressData(BaseModel):
     address: str
-    city: str
+    town: str
     postal_code: str
     post: str | None
     full_address: str | None
 
     @root_validator(pre=True)
     def calculate_post(cls, values):
-        values["post"] = f"{values['postal_code']} {values['city']}"
+        values["post"] = f"{values['postal_code']} {values['town']}"
         return values
 
     @root_validator

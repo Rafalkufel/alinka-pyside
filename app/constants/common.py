@@ -246,3 +246,12 @@ class Reason(str, Enum):
 class ActivityForm(Enum):
     INDYWIDUALNE = "indywidualne"
     ZESPOLOWE = "zespolowe"
+
+class SchoolTypes(Enum):
+    PRZEDSZKOLE = "przedszkole"
+    SZKOLA_PODSTAWOWA = "szkoła podstawowa"
+    SZKOLA_PONADPODSTAWOWA = "szkoła ponadpodstawowa"
+
+    @classmethod
+    def values(cls) -> list:
+        return list(cls._value2member_map_.keys())

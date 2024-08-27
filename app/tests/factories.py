@@ -43,8 +43,9 @@ class DecisionFactory(SQLAlchemyModelFactory):
     school_type = FuzzySchoolType()
     school_name = FuzzySchoolName()
     school_address = faker.street_address()
-    school_city = faker.city()
+    school_town = faker.city()
     school_postal_code = faker.postcode()
+    school_post = faker.city()
 
     address_child_checkbox = faker.pybool()
     address_first_parent_checkbox = faker.pybool()

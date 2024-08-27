@@ -95,8 +95,9 @@ decision_data = {
     "school_type": "szkoła ponadpodstawowa",
     "school_name": "Technikum Mechaniczne ",
     "school_address": "aleja Fiołkowa 25",
-    "school_city": "Grudziądz",
+    "school_town": "Grudziądz",
     "school_postal_code": "40-999",
+    "school_post": "Grudziądz",
     "address_child_checkbox": False,
     "address_first_parent_checkbox": True,
     "first_parent_full_name": "Emilia Uroda",
@@ -130,3 +131,52 @@ decision_data = {
         {"name": "Kaja Nesterowicz", "function": "tyflopedagog, psycholog"},
     ],
 }
+
+
+schools = [
+    {
+        "school_parent_organisation": "Zespół Liceów Medycznych",
+        "school_type": "szkoła ponadpodstawowa",
+        "school_name": "Technikum Mechaniczne",
+        "school_address": "aleja Fiołkowa 25",
+        "school_town": "Grudziądz",
+        "school_postal_code": "40-999",
+        "school_post": "Grudziądz"
+    },
+    {
+        "school_parent_organisation": None,
+        "school_type": "szkoła ponadpodstawowa",
+        "school_name": "Liceum Ogólnokształcące",
+        "school_address": "ul. Janusza Korczaka 15",
+        "school_town": "Sierpc",
+        "school_postal_code": "22-111",
+        "school_post": "Grudziądz"
+    },
+    {
+        "school_parent_organisation": "Zespół Szkół Integracyjnych nr 3.",
+        "school_type": "szkoła podstawowa",
+        "school_name": "Szkoła Podstawowa nr 32",
+        "school_address": "ul. Astrid Lindgren 2",
+        "school_town": "Sieradz",
+        "school_postal_code": "33-444",
+        "school_post": "Grudziądz"
+    },
+    {
+        "school_parent_organisation": None,
+        "school_type": "szkoła podstawowa",
+        "school_name": "Szkoła Podstawowa w Turku",
+        "school_address": "ul. Paszy al Achmala 9",
+        "school_town": "Turek",
+        "school_postal_code": "44-123",
+        "school_post": "Grudziądz"
+    },
+    {
+        "school_parent_organisation": "Zespół Szkół z Oddziałami Przedszkolnymi",
+        "school_type": "przedszkole",
+        "school_name": "Przedszkole Samorządowe nr 1",
+        "school_address": "ul. Pieska Lulka 44",
+        "school_town": "Kostrzyn",
+        "school_postal_code": "67-098",
+        "school_post": "Grudziądz"
+    }
+]
