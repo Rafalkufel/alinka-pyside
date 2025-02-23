@@ -2,6 +2,7 @@ from PySide2.QtWidgets import QFrame, QVBoxLayout, QWidget
 
 from .application import ApplicationContainer
 from .settings import SettingsContainer
+from .browser import BrowserContainer
 
 
 class ContentContainer(QFrame):
@@ -12,13 +13,23 @@ class ContentContainer(QFrame):
         self.application_container = ApplicationContainer(self, visible=False)
         layout.addWidget(self.application_container)
 
-        self.settings_container = SettingsContainer(self, visible=True)
+        self.settings_container = SettingsContainer(self, visible=False)
         layout.addWidget(self.settings_container)
+
+        self.browser_container = BrowserContainer(self, visible=True)
+        layout.addWidget(self.browser_container)
 
     def show_settings_container(self):
         self.application_container.setVisible(False)
         self.settings_container.setVisible(True)
+        self.browser_container.setVisible(False)
 
     def show_application_container(self):
         self.settings_container.setVisible(False)
         self.application_container.setVisible(True)
+        self.browser_container.setVisible(False)
+
+    def show_browser_container(self):
+        self.settings_container.setVisible(False)
+        self.application_container.setVisible(False)
+        self.browser_container.setVisible(True)
