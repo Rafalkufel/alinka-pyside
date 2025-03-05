@@ -7,6 +7,7 @@ from alinka.schemas import (
     SchoolDbSchema,
     SupportCenterDbSchema,
     TeamMemberDbSchema,
+    StudentData
 )
 
 
@@ -106,3 +107,30 @@ def upsert_team_members(team_members_data: list[TeamMemberDbSchema]) -> list[Tea
             db.execute(upsert_stmt)
         db.commit()
     return get_team_members()
+
+
+def get_students_by_name_or_pesel(name_or_pesel: str) -> list[StudentData]:
+    with db_session() as db:
+        subquery = (
+            db.query(
+                Decision.child_full_name,
+                Decision.child_pesel,
+                Decision.id.label("latest_decision_id"),
+                Decision.created_at
+            )
+            .filter(
+                (Decision.child_full_name == name_or_pesel) | (Decision.child_pesel == name_or_pesel)
+            )
+            .order_by(Decision.created_at.desc())
+            .distinct(Decision.child_full_name, Decision.child_pesel)
+            .subquery()
+        )
+        results = db.query(subquery).all()
+        return [
+            StudentData(
+                child_full_name=result.child_full_name,
+                child_pesel=result.child_pesel,
+                latest_decision_id=result.latest_decision_id
+            )
+            for result in results
+        ]

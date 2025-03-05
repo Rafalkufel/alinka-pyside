@@ -5,10 +5,13 @@ from alinka.db.queries import (
     get_support_center_data,
     update_decision_in_db,
     upsert_support_center,
+    get_students_by_name_or_pesel
+    
 )
 from alinka.schemas.db_schema import SupportCenterDbSchema
 from tests.factories import DecisionFactory, SupportCenterFactory
 from tests.fixtures import decision_data
+
 
 
 class TestQuery:
@@ -81,3 +84,7 @@ class TestQuery:
 
     def test_get_support_center__not_exists(self):
         assert not get_support_center_data()
+
+    def test_get_students_by_name_or_pesel(self):
+        result = get_students_by_name_or_pesel("a")
+        breakpoint()

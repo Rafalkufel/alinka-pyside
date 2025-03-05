@@ -3,6 +3,7 @@ from .db_schema import (
     SchoolDbSchema,
     SupportCenterDbSchema,
     TeamMemberDbSchema,
+    StudentData
 )
 from .document_schema import (
     AddressData,
@@ -27,6 +28,7 @@ __all__ = [
     "Province",
     "SchoolData",
     "SchoolDbSchema",
+    "StudentData",
     "SupportCenterData",
     "SupportCenterDbSchema",
     "TeamMemberDbSchema",

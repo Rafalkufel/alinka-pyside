@@ -15,10 +15,10 @@ test-case: ## Run single test unit
 	docker-compose -f docker-compose.test.yml run --rm app pytest -k ${name}
 
 build: ## Build docker image
-	docker-compose build --no-cache
+	docker compose build --no-cache
 
 run: ## Run application
-	docker-compose up
+	docker compose up
 
 type=specjalne
 generate: ## Generate documents. Use `type=` params to create given type of document.
