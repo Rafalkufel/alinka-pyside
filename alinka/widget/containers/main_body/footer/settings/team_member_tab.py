@@ -37,7 +37,6 @@ class SettingsTeamMembersContainer(QFrame):
         selected_indexes = table.selectionModel().selectedRows()
         for selected_index in selected_indexes:
             table_model.removeRow(selected_index.row())
-        table_model.select()
 
     @property
     def team_members(self):
