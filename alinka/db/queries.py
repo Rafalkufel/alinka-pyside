@@ -1,4 +1,4 @@
-from sqlalchemy import delete
+from sqlalchemy import delete, or_
 from sqlalchemy.dialects.sqlite import insert
 
 from alinka.db.connection import db_session
@@ -18,7 +18,20 @@ def get_decisions_list_from_db() -> list[DecisionDbSchema]:
         return [DecisionDbSchema.model_validate(decision) for decision in decisions]
 
 
-def get_decision_data_from_db(decision_id: int) -> DecisionDbSchema:
+def filter_decisions_by_pesel_child_name(filter_by: str | None) -> list[DecisionDbSchema]:
+    if not filter_by:
+        return get_decisions_list_from_db()
+
+    with db_session() as db:
+        decisions = (
+            db.query(Decision)
+            .filter(or_(Decision.child_full_name.contains(filter_by), Decision.child_pesel.contains(filter_by)))
+            .all()
+        )
+        return [DecisionDbSchema.model_validate(decision) for decision in decisions]
+
+
+def get_decision_data_by_id(decision_id: int) -> DecisionDbSchema:
     with db_session() as db:
         decision = db.query(Decision).filter(Decision.id == decision_id).one()
         return DecisionDbSchema.model_validate(decision)
@@ -114,3 +127,33 @@ def delete_team_member(team_member_id: int) -> None:
         stmt = delete(TeamMember).where(TeamMember.id == team_member_id)
         db.execute(stmt)
         db.commit()
+
+
+#     return get_team_members()
+
+
+# def get_students_by_name_or_pesel(name_or_pesel: str) -> list[StudentData]:
+#     with db_session() as db:
+#         subquery = (
+#             db.query(
+#                 Decision.child_full_name,
+#                 Decision.child_pesel,
+#                 Decision.id.label("latest_decision_id"),
+#                 Decision.created_at
+#             )
+#             .filter(
+#                 (Decision.child_full_name == name_or_pesel) | (Decision.child_pesel == name_or_pesel)
+#             )
+#             .order_by(Decision.created_at.desc())
+#             .distinct(Decision.child_full_name, Decision.child_pesel)
+#             .subquery()
+#         )
+#         results = db.query(subquery).all()
+#         return [
+#             StudentData(
+#                 child_full_name=result.child_full_name,
+#                 child_pesel=result.child_pesel,
+#                 latest_decision_id=result.latest_decision_id
+#             )
+#             for result in results
+#         ]

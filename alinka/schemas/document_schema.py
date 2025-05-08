@@ -63,6 +63,7 @@ class SchoolData(AddressData):
 
 
 class MeetingMemberData(BaseModel):
+    id: int
     name: str = Field(..., examples=["Krystyna Czarnecka"])
     function: str = Field(..., examples=["psycholog", "logopeda"])
 

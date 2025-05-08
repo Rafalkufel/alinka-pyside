@@ -8,6 +8,7 @@ from alinka.constants.common import (
     Issue,
     Reason,
 )
+from alinka.schemas import DocumentData
 from alinka.widget.components import LabeledComboBoxComponent, LabeledDateComponent
 
 
@@ -147,3 +148,33 @@ class ApplicationTabContainer(QWidget):
     @property
     def activity_form(self) -> ActivityForm | None:
         return self._activity_form.combobox.currentData()
+
+    def clear(self):
+        self.application_date.date_input.clear()
+        self.application_subject.combobox.clear()
+        self.application_reason.combobox.clear()
+        self.application_reason_2.combobox.clear()
+        self._activity_form.combobox.clear()
+        self.application_period.combobox.clear()
+
+    def populate_data(self, document_data: DocumentData):
+        self.application_date.date_input.setDate(document_data.application_date)
+        self.application_subject.combobox.setCurrentText(ISSUE_DESCRIPTION_NOMINATIVE_MAPPER[document_data.issue])
+        self.application_reason.combobox.setCurrentText(
+            REASON_DESCRIPTION_ACCUSATIVE_LONG_MAPPER[document_data.reasons[0]]
+        )
+        if len(document_data.reasons) > 1:
+            self.application_reason_2.combobox.setCurrentText(
+                REASON_DESCRIPTION_ACCUSATIVE_LONG_MAPPER[document_data.reasons[1]]
+            )
+        else:
+            self.application_reason_2.setFixedHeight(0)
+            self.application_reason_2.combobox.setEnabled(False)
+        if document_data.activity_form:
+            self._activity_form.combobox.setCurrentText(document_data.activity_form.value)
+            self._activity_form.setFixedHeight(45)
+            self._activity_form.combobox.setEnabled(True)
+        else:
+            self._activity_form.setFixedHeight(0)
+            self._activity_form.combobox.setEnabled(False)
+        self.application_period.combobox.setCurrentText(document_data.period)
