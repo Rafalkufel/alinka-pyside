@@ -15,8 +15,7 @@ class BrowserFooterContainer(QFrame):
         self.create_new_btn.setEnabled(False)
         layout.addWidget(self.create_new_btn)
 
-        if not visible:
-            self.setVisible(visible)
+        self.setVisible(visible)
 
     def create_new_decision(self):
         content_container = self.footer_container.main_body_container.content_container
@@ -26,6 +25,7 @@ class BrowserFooterContainer(QFrame):
             return
         decision_raw_data = get_decision_data_by_id(selected_decision_id)
         decision_data = convert_raw_documents_data(decision_raw_data)
+        content_container.application_container.clear()
         content_container.application_container.populate_application_form(document_data=decision_data)
         content_container.show_application_container()
         self.footer_container.show_application_footer_container()

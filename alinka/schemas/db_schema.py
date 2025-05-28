@@ -102,13 +102,3 @@ class TeamMemberDbCreateSchema(BaseDbSchema):
 
 class TeamMemberDbSchema(TeamMemberDbCreateSchema):
     id: int
-
-
-class StudentData(BaseModel):
-    id: int
-    full_name: str
-    address: str
-    town: str
-    postal_code: str
-    post: str
-    pesel: str

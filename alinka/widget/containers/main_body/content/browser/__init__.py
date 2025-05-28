@@ -47,12 +47,11 @@ class DecisionsTableModel(QAbstractTableModel):
 
 
 class BrowseDecisionContainer(QWidget):
-    _selected_decision_id: int | None
+    selected_decision_id: int | None = None
 
     def __init__(self, parent: QWidget):
         self.browser_container = parent
         super().__init__(parent)
-        self._selected_decision_id = None
         layout = QVBoxLayout(self)
         browse_input = LabeledInputComponent("Szukaj", self)
         browse_input.line_edit.textChanged.connect(self.entered_filter_by)
@@ -81,13 +80,10 @@ class BrowseDecisionContainer(QWidget):
         return super().showEvent(event)
 
     def decision_selected_event(self, index: QModelIndex):
-        self._selected_decision_id = index.siblingAtColumn(0).data()
+        self.selected_decision_id = index.siblingAtColumn(0).data()
         footer_container = self.browser_container.content_container.main_body_container.footer_container
         footer_container.browser_footer_container.create_new_btn.setEnabled(True)
 
-    @property
-    def selected_decision_id(self) -> int | None:
-        return self._selected_decision_id
 
 
 class BrowserContainer(QTabWidget):
@@ -97,5 +93,4 @@ class BrowserContainer(QTabWidget):
         self.browse_decision_container = BrowseDecisionContainer(self)
         self.addTab(self.browse_decision_container, "Wyszukaj dokument")
 
-        if not visible:
-            self.setVisible(visible)
+        self.setVisible(visible)
