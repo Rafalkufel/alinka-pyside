@@ -25,7 +25,7 @@ from alinka.widget.components import (
     LabeledDateComponent,
     ValidationMixin,
 )
-from alinka.widget.containers import LabeledTimeComponent
+from alinka.widget.containers.labeled_time_component import LabeledTimeComponent
 
 from .member_dialog import MemberDialog
 
