@@ -23,7 +23,6 @@ from alinka.widget.components import (
     ConfirmationModal,
     LabeledComboBoxComponent,
     LabeledDateComponent,
-    LabeledInputComponent,
     ValidationMixin,
 )
 from alinka.widget.containers import LabeledTimeComponent
