@@ -1,4 +1,4 @@
-from PySide6.QtCore import QDate, Qt, Signal, QTime
+from PySide6.QtCore import QDate, Qt, QTime, Signal
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import (
     QDialog,

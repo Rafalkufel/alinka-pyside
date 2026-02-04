@@ -1,12 +1,20 @@
 from datetime import time as dt_time
+
 from PySide6.QtCore import QTime
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QLabel, QTextEdit, QTimeEdit, QVBoxLayout
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QTextEdit,
+    QTimeEdit,
+    QVBoxLayout,
+    QWidget,
+)
 
 from alinka.widget.components import ValidationMixin
 
 
 class LabeledTimeComponent(ValidationMixin, QWidget):
-    def __init__(self, label: str, parent: QWidget, required = False):
+    def __init__(self, label: str, parent: QWidget, required=False):
         super().__init__(parent)
         self.required = required
 
