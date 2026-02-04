@@ -32,7 +32,7 @@ class LabeledTimeComponent(ValidationMixin, QWidget):
         layout.addWidget(self.time_input)
 
     @property
-    def time(selfself) -> dt_time:
+    def time(self) -> dt_time:
         q = self.time_input.time()
         return dt_time(q.hour(), q.minute(), q.second())
 
