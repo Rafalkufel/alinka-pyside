@@ -1,10 +1,10 @@
-from PySide6.QtWidgets import QTabWidget, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 from alinka.constants.common import INVALID_FORM_MESSAGE, INVALID_TAB_TOOLTIP_MESSAGE
 from alinka.db.queries import get_support_center_data
 from alinka.schemas import DocumentData, SupportCenterData
 from alinka.widget.components import ValidationMixin
-from alinka.widget.custom_tabbar import ValidationTabBar
+from alinka.widget.custom_tabbar import StepperTabBar, ValidationTabBar
 from alinka.widget.toast import show_validation_error
 
 from .application_tabs import (
@@ -16,15 +16,26 @@ from .application_tabs import (
 )
 
 
-class ApplicationContainer(ValidationMixin, QTabWidget):
+class ApplicationContainer(ValidationMixin, QWidget):
     def __init__(self, parent: QWidget, content_container, visible: bool = False):
         super().__init__(parent)
         self.content_container = content_container
         self.id = None
+        self._stepper = StepperTabBar(self)
+        self._stack = QStackedWidget(self)
 
-        # custom tab bar for validation highlighting
-        custom_tab_bar = ValidationTabBar(self)
-        self.setTabBar(custom_tab_bar)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+
+        stepper_row = QHBoxLayout()
+        stepper_row.setContentsMargins(0, 0, 0, 0)
+        stepper_row.addStretch(1)
+        stepper_row.addWidget(self._stepper)
+        stepper_row.addStretch(1)
+
+        layout.addLayout(stepper_row)
+        layout.addWidget(self._stack)
 
         # Track invalid tabs persistently
         self._invalid_tabs = set()
@@ -39,21 +50,20 @@ class ApplicationContainer(ValidationMixin, QTabWidget):
         self.application_tab_container = ApplicationTabContainer(self)
         self.meeting_tab_container = MeetingTabContainer(self)
 
-        self.addTab(self.child_tab_container, "Uczeń")
-        self.addTab(self.school_tab_container, "Szkoła")
-        self.addTab(self.applicants_tab_container, "Wnioskodawcy")
-        self.addTab(self.application_tab_container, "Wniosek")
-        self.addTab(self.meeting_tab_container, "Zespół")
+        self._add_step("Uczeń", self.child_tab_container)
+        self._add_step("Szkoła", self.school_tab_container)
+        self._add_step("Wnioskodawcy", self.applicants_tab_container)
+        self._add_step("Wniosek", self.application_tab_container)
+        self._add_step("Zespół", self.meeting_tab_container)
         self.setCurrentIndex(0)
 
         # Mark the first tab as visited since user starts there
         self._visited_tabs.add(0)
 
         self.previous_tab_index = self.currentIndex()
-        self.currentChanged.connect(self.validate_previous_tab)
-        self.currentChanged.connect(self.update_breadcrumb)
-
-        self.setCurrentWidget(self.child_tab_container)
+        self._stepper.currentChanged.connect(self._sync_stack)
+        self._stepper.currentChanged.connect(self.validate_previous_tab)
+        self._stepper.currentChanged.connect(self.update_breadcrumb)
         self.setVisible(visible)
 
         self.containers = [
@@ -63,6 +73,34 @@ class ApplicationContainer(ValidationMixin, QTabWidget):
             self.application_tab_container,
             self.meeting_tab_container,
         ]
+
+        self._update_stepper_width()
+
+    def _add_step(self, label: str, widget: QWidget) -> None:
+        self._stepper.addTab(label)
+        self._stack.addWidget(widget)
+
+    def _update_stepper_width(self) -> None:
+        total_width = 0
+        for index in range(self._stepper.count()):
+            total_width += self._stepper.tabSizeHint(index).width()
+        self._stepper.setFixedWidth(total_width)
+
+    def _sync_stack(self, index: int) -> None:
+        self._stack.setCurrentIndex(index)
+
+    def count(self) -> int:
+        return self._stack.count()
+
+    def currentIndex(self) -> int:
+        return self._stack.currentIndex()
+
+    def setCurrentIndex(self, index: int) -> None:
+        self._stack.setCurrentIndex(index)
+        self._stepper.setCurrentIndex(index)
+
+    def tabText(self, index: int) -> str:
+        return self._stepper.tabText(index)
 
     @property
     def is_valid(self) -> bool:
@@ -106,7 +144,7 @@ class ApplicationContainer(ValidationMixin, QTabWidget):
 
         # Only validate the previous tab if it has been visited
         if self.previous_tab_index in self._visited_tabs:
-            previous_tab = self.widget(self.previous_tab_index)
+            previous_tab = self._stack.widget(self.previous_tab_index)
 
             if not previous_tab.validate():
                 tab_name = self.tabText(self.previous_tab_index)
@@ -131,8 +169,8 @@ class ApplicationContainer(ValidationMixin, QTabWidget):
         """Update the visual display of invalid tabs"""
         invalid_list = sorted(list(self._invalid_tabs))
 
-        custom_tab_bar = self.tabBar()
-        if isinstance(custom_tab_bar, ValidationTabBar):
+        custom_tab_bar = self._stepper
+        if isinstance(custom_tab_bar, (ValidationTabBar, StepperTabBar)):
             custom_tab_bar.set_invalid_tabs(invalid_list)
 
         # Update tooltips
@@ -149,7 +187,7 @@ class ApplicationContainer(ValidationMixin, QTabWidget):
         we should prepare the form for a new application.
         """
         self.clear()
-        self.setCurrentWidget(self.child_tab_container)
+        self.setCurrentIndex(0)
         self.clear_validation_state()
 
     def mark_invalid_tabs(self, invalid_indices: list[int]) -> None:
