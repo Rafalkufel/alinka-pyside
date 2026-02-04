@@ -1,12 +1,7 @@
 from datetime import time as dt_time
 
 from PySide6.QtCore import QTime
-from PySide6.QtWidgets import (
-    QLabel,
-    QTimeEdit,
-    QVBoxLayout,
-    QWidget,
-)
+from PySide6.QtWidgets import QLabel, QTimeEdit, QVBoxLayout, QWidget
 
 from alinka.widget.components import ValidationMixin
 
